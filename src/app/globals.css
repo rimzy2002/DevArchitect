@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+  --bg-primary:    #0a0a0f;
+  --bg-secondary:  #0f0f1a;
+  --bg-card:       rgba(18, 18, 31, 0.95);
+  --bg-surface:    #1a1a2e;
+
+  --border-subtle:  rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong:  rgba(255, 255, 255, 0.18);
+
+  --text-primary:   #f1f0ff;
+  --text-secondary: #9d9db8;
+  --text-tertiary:  #6b6b8a;
+  --text-muted:     #4a4a68;
+
+  --accent-primary:     #7c6af7;
+  --accent-secondary:   #a78bfa;
+  --accent-glow:        rgba(124, 106, 247, 0.12);
+  --accent-glow-strong: rgba(124, 106, 247, 0.28);
+
+  --success:        #4ade80;
+  --success-bg:     rgba(74, 222, 128, 0.10);
+  --success-border: rgba(74, 222, 128, 0.25);
+
+  --shadow-card:   0 1px 3px rgba(0,0,0,0.5), 0 8px 32px rgba(0,0,0,0.4);
+  --shadow-glow:   0 0 48px rgba(124, 106, 247, 0.14);
+  --shadow-button: 0 2px 12px rgba(124, 106, 247, 0.40);
+}
+
+/* ============================================
+   TAILWIND V4 THEME
+   ============================================ */
+@theme inline {
+  --color-background: #0a0a0f;
+  --color-foreground: #f1f0ff;
+}
+
+/* ============================================
+   GLOBAL BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #0a0a0f;
+  color: #f1f0ff;
+  min-height: 100vh;
+  background-image: radial-gradient(ellipse 80% 50% at 50% -5%, rgba(124, 106, 247, 0.18) 0%, transparent 60%);
+  background-attachment: fixed;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+h1, h2, h3, h4, h5, h6 {
+  color: #f1f0ff;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+p { color: #9d9db8; line-height: 1.75; }
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar        { width: 5px; }
+::-webkit-scrollbar-track  { background: #0a0a0f; }
+::-webkit-scrollbar-thumb  { background: rgba(255,255,255,0.12); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #7c6af7; }
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Glass card */
+.glass-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+  border: 1px solid rgba(255,255,255,0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5), 0 8px 32px rgba(0,0,0,0.4);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.glass-card:hover {
+  border-color: rgba(255,255,255,0.12);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(124,106,247,0.10);
+}
+
+/* Section container — centered with consistent padding */
+.section-container {
+  width: 100%;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 5rem;
+  padding-bottom: 5rem;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #7c6af7 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient divider */
+.gradient-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+  border: none;
+  margin: 0;
+}
+
+/* Pulsing availability dot */
+.pulse-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  position: relative;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: #4ade80;
+  opacity: 0.3;
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50%       { transform: scale(1.7); opacity: 0; }
+}
+
+/* Skill progress bar */
+.skill-bar {
+  background: rgba(255,255,255,0.07);
+  border-radius: 100px;
+  overflow: hidden;
+  height: 4px;
+}
+.skill-bar-fill {
+  height: 4px;
+  border-radius: 100px;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.animation-delay-100 { animation-delay: 0.10s; }
+.animation-delay-200 { animation-delay: 0.20s; }
+.animation-delay-300 { animation-delay: 0.30s; }
+.animation-delay-400 { animation-delay: 0.40s; }
+.animation-delay-500 { animation-delay: 0.50s; }
+
+/* Focus ring */
+.focus-ring:focus-visible {
+  outline: 2px solid #7c6af7;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Noise overlay (subtle depth texture) */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================
+   ARTICLE TYPOGRAPHY
+   ============================================ */
+.article-prose h2 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #f1f0ff;
+  letter-spacing: -0.02em;
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.article-prose p {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  color: #9d9db8;
+  margin-bottom: 1.25rem;
+}
+.article-prose p:first-of-type {
+  font-size: 1.125rem;
+  color: #c4c3d6;
+  line-height: 1.75;
+}
